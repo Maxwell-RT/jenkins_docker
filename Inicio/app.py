@@ -1,3 +1,8 @@
+from flask import Flask
+
+app = Flask(__app__)
+
+
 @app.after_request
 def agregar_cabeceras(resp):
     resp.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
@@ -8,17 +13,15 @@ def agregar_cabeceras(resp):
     return resp
 
 
-from flask import Flask
-
-app = Flask(__pruebas__)
-
 @app.route("/")
 def home():
     return "Hola desde Evaluacion3"
+
 
 @app.route("/health")
 def health():
     return {"status": "ok"}
 
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=5000)  # nosec B104 - necesario en contenedor
