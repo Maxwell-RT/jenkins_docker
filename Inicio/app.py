@@ -1,7 +1,8 @@
 from flask import Flask
 
 app = Flask(__name__)
-
+from prometheus_flask_exporter import PrometheusMetrics
+metrics = PrometheusMetrics(app)
 
 @app.after_request
 def agregar_cabeceras(resp):
